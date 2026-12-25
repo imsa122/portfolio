@@ -1,408 +1,445 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Professional Portfolio – Eng. Muhannad</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-  <style>
-    :root{--bg:#07080f;--glass:rgba(14,16,28,0.72);--border:rgba(139,92,246,0.18);--border-h:rgba(139,92,246,0.55);--violet:#8b5cf6;--fuchsia:#d946ef;--cyan:#22d3ee;--text:#e8eaf2;--muted:#7c8099;--radius:14px}
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);background-image:url('background video/background.jpg');background-size:cover;background-position:center;background-attachment:fixed;overflow-x:hidden}
-    body::before{content:'';position:fixed;inset:0;z-index:0;background:linear-gradient(160deg,rgba(7,8,15,.93),rgba(12,9,24,.9),rgba(7,8,15,.95));pointer-events:none}
-    #progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--fuchsia),var(--cyan));z-index:999}
-    header{position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(22px);background:rgba(7,8,15,.55);border-bottom:1px solid var(--border);transition:background .3s}
-    nav{max-width:1140px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem}
-    .nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;background:linear-gradient(90deg,var(--violet),var(--fuchsia));-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none}
-    .nav-links{display:flex;gap:2rem;list-style:none}
-    .nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;transition:color .2s;position:relative}
-    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--violet);transform:scaleX(0);transform-origin:right;transition:transform .3s}
-    .nav-links a:hover{color:var(--violet)}
-    .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
-    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
-    .hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
-    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-    .hamburger.open span:nth-child(2){opacity:0}
-    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-    .mobile-menu{display:none;flex-direction:column;background:rgba(7,8,15,.98);backdrop-filter:blur(20px);padding:1.5rem;gap:1.2rem;border-top:1px solid var(--border)}
-    .mobile-menu.open{display:flex}
-    .mobile-menu a{color:var(--muted);text-decoration:none;font-size:1rem;font-weight:500;padding:.5rem 0;border-bottom:1px solid var(--border);transition:color .2s}
-    .mobile-menu a:hover{color:var(--violet)}
-    @media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
-    main{position:relative;z-index:1}
-    .card{background:var(--glass);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--border);border-radius:var(--radius);transition:border-color .4s,box-shadow .4s,transform .4s}
-    .card:hover{border-color:var(--border-h);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(139,92,246,.07)}
-    section{padding:7rem 1.5rem;max-width:1140px;margin:0 auto}
-    .section-label{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet);margin-bottom:.75rem}
-    .section-label::before{content:'';display:block;width:24px;height:1px;background:var(--violet)}
-    h2.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-bottom:3rem;text-align:center}
-    hr.divider{border:none;border-top:1px solid var(--border);max-width:1140px;margin:0 auto}
-    #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8rem 1.5rem 4rem;max-width:100%;position:relative}
-    .hero-inner{max-width:780px}
-    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.25);border-radius:100px;padding:.35rem 1.1rem;font-size:.73rem;letter-spacing:.1em;text-transform:uppercase;color:var(--violet);margin-bottom:2rem}
-    .hero-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:blink 2s infinite}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-    h1{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,9vw,6rem);font-weight:800;line-height:.97;letter-spacing:-.04em;margin-bottom:1.5rem}
-    .hero-sub{display:block;font-size:clamp(1rem,2.5vw,1.1rem);font-weight:400;color:var(--muted);letter-spacing:.02em;margin-bottom:.4rem}
-    .gradient-text{background:linear-gradient(135deg,var(--violet) 0%,var(--fuchsia) 50%,var(--cyan) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:gshift 5s ease infinite alternate}
-    @keyframes gshift{from{background-position:0%}to{background-position:100%}}
-    .hero-desc{color:var(--muted);font-size:clamp(.95rem,2.2vw,1.1rem);line-height:1.75;max-width:560px;margin:0 auto 2.5rem}
-    .hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-    .btn-primary{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--violet),var(--fuchsia));color:#fff;padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:.92rem;text-decoration:none;box-shadow:0 8px 30px rgba(139,92,246,.35);transition:transform .25s,box-shadow .25s}
-    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(139,92,246,.5)}
-    .btn-outline{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border-h);color:var(--violet);padding:.85rem 2rem;border-radius:100px;font-weight:600;font-size:.92rem;text-decoration:none;background:rgba(139,92,246,.06);transition:background .25s,transform .25s}
-    .btn-outline:hover{background:rgba(139,92,246,.15);transform:translateY(-3px)}
-    .hero-grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(139,92,246,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black,transparent)}
-    .hero-glow{position:absolute;top:15%;right:0;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(217,70,239,.1) 0%,transparent 70%);pointer-events:none}
-    .hero-glow-2{position:absolute;bottom:10%;left:-5%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.08) 0%,transparent 70%);pointer-events:none}
-    .about-grid{display:grid;grid-template-columns:240px 1fr;gap:4rem;align-items:center}
-    @media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2.5rem;text-align:center}.portrait-wrap{margin:0 auto}}
-    .portrait-wrap{position:relative;width:200px;height:200px}
-    .portrait-wrap::before{content:'';position:absolute;inset:-8px;border-radius:50%;background:conic-gradient(var(--violet),var(--fuchsia),var(--cyan),var(--violet));animation:spin 6s linear infinite;z-index:-1}
-    .portrait-wrap::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:var(--bg);z-index:-1}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .portrait-img{width:200px;height:200px;border-radius:50%;object-fit:cover;display:block;cursor:pointer;transition:transform .4s}
-    .portrait-img:hover{transform:scale(1.04)}
-    .about-content p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-size:.98rem}
-    .about-content strong{color:var(--text);font-weight:600}
-    .about-highlight{border-left:3px solid var(--violet);padding-left:1.2rem;margin-top:1rem;color:var(--muted);font-style:italic}
-    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
-    .skill-card{padding:2rem 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center}
-    .skill-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.2rem}
-    .si-1{background:rgba(139,92,246,.12);color:var(--violet)}
-    .si-2{background:rgba(217,70,239,.12);color:var(--fuchsia)}
-    .si-3{background:rgba(34,211,238,.12);color:var(--cyan)}
-    .si-4{background:rgba(52,211,153,.12);color:#34d399}
-    .skill-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.5rem}
-    .skill-card p{color:var(--muted);font-size:.85rem;line-height:1.6}
-    .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
-    .cert-card{display:flex;gap:1.2rem;align-items:flex-start;padding:1.4rem}
-    .cert-thumb{flex-shrink:0;width:100px;height:100px;border-radius:10px;object-fit:cover;border:2px solid var(--border);cursor:pointer;transition:transform .3s,border-color .3s}
-    .cert-thumb:hover{transform:scale(1.05);border-color:var(--violet)}
-    .cert-info h3{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;color:#c4b5fd;margin-bottom:.2rem;line-height:1.3}
-    .cert-meta{color:var(--muted);font-size:.72rem;margin-bottom:.5rem}
-    .cert-desc{color:var(--muted);font-size:.8rem;line-height:1.55}
-    @media(max-width:500px){.cert-card{flex-direction:column}.cert-thumb{width:100%;height:auto;aspect-ratio:16/9}}
-    .projects-list{display:flex;flex-direction:column;gap:2rem}
-    .project-block{padding:2rem}
-    .project-block h3{font-family:'Syne',sans-serif;font-size:clamp(1.1rem,3vw,1.55rem);font-weight:800;color:#e879f9;margin-bottom:1.3rem;line-height:1.2}
-    .imgs-grid{display:grid;gap:.65rem;margin-bottom:1.3rem}
-    .imgs-2{grid-template-columns:repeat(2,1fr)}
-    .imgs-4{grid-template-columns:repeat(2,1fr)}
-    .img-wrap{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:16/9;cursor:pointer;border:1px solid var(--border)}
-    .img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.25,.46,.45,.94)}
-    .img-wrap:hover img{transform:scale(1.07)}
-    .img-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4),transparent 55%);opacity:0;transition:opacity .3s}
-    .img-wrap:hover::after{opacity:1}
-    .project-desc{color:var(--muted);font-size:.93rem;line-height:1.75;margin-bottom:1.1rem}
-    .tags{display:flex;flex-wrap:wrap;gap:.45rem}
-    .tag{display:inline-block;padding:.28rem .8rem;border-radius:100px;font-size:.76rem;font-weight:600;background:rgba(109,40,217,.18);color:#c4b5fd;border:1px solid rgba(139,92,246,.22);transition:transform .2s,background .2s;cursor:default}
-    .tag:hover{transform:translateY(-2px);background:rgba(109,40,217,.32)}
-    @media(max-width:500px){.imgs-2,.imgs-4{grid-template-columns:1fr}.project-block{padding:1.4rem 1rem}}
-    .contact-inner{max-width:580px;margin:0 auto;text-align:center}
-    .contact-inner p{color:var(--muted);font-size:1rem;line-height:1.75;margin-bottom:2.5rem}
-    .contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-    footer{position:relative;z-index:1;padding:2rem 1.5rem;text-align:center;color:var(--muted);font-size:.82rem;border-top:1px solid var(--border)}
-    footer span{color:var(--fuchsia)}
-    #modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;padding:1rem}
-    #modal.open{opacity:1;pointer-events:all}
-    #modal img{max-width:92vw;max-height:88vh;border-radius:10px;object-fit:contain;transform:scale(.9);transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 40px 100px rgba(0,0,0,.7)}
-    #modal.open img{transform:scale(1)}
-    #modal-close{position:absolute;top:1.2rem;right:1.5rem;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
-    #modal-close:hover{background:rgba(255,255,255,.2)}
-    .reveal{opacity:0;transform:translateY(40px)}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng. Muhannad Althagafi</title>
+<meta name="claude:search" content="Personal portfolio of Eng. Muhannad Althagafi, a backend developer in Jeddah working with Java and Spring Boot. Visitors run a simulated quote request across 17 insurers, try a sample quotes API, and browse projects, experience and certificates in English or Arabic. Deep green and amber.">
+<meta name="description" content="Backend developer in Jeddah. Java and Spring Boot services, production support for a platform connected to 17 insurance companies.">
+<meta property="og:title" content="Eng. Muhannad Althagafi, Backend Developer">
+<meta property="og:description" content="Java and Spring Boot, insurance integrations, production support. Jeddah, Saudi Arabia.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0c3a2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c3a2e'/%3E%3Cpath d='M28 7c-9 0-9 9-16 9M28 25c-9 0-9-9-16-9' fill='none' stroke='%2367b28f' stroke-width='2.4'/%3E%3Cpath d='M12 16h16' stroke='%23ffb545' stroke-width='2.8'/%3E%3Ccircle cx='9' cy='16' r='5' fill='%23ffb545'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Plex;src:url(assets/fonts/plex-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/fonts/plex-sans-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(assets/fonts/plex-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:PlexAr;src:url(assets/fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:PlexAr;src:url(assets/fonts/plex-arabic-600.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:PlexAr;src:url(assets/fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FEFF}
+@font-face{font-family:PlexMono;src:url(assets/fonts/plex-mono-400.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--deep:#0c3a2e;--deep2:#062820;--line:#4f9a7a;--amber:#ffb545;--mist:#e3efe8;--ink:#10241d;--soft:#41594f;--rule:#c9dcd2;--pale:#d5e8de}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Plex,PlexAr,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
+[dir=rtl] :is(h1,h2,h3){letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(34px,5.4vw,60px)}
+h3{font-size:clamp(24px,3vw,34px)}
+p{margin:0 0 1em;max-width:60ch}
+a{color:inherit;text-underline-offset:.22em}
+img{display:block;max-width:100%;height:auto}
+.band{padding:clamp(60px,8.5vw,120px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;color:inherit;background:none;text-decoration:none;border:1.5px solid currentColor;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn.main{background:var(--amber);border-color:var(--amber);color:#1f1602}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.tech{font-size:16px;color:var(--soft)}
+@supports (animation-timeline:view()){@keyframes rise{from{transform:translateY(70px)}}.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 34%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<div id="progress"></div>
-<header id="navbar">
-  <nav>
-    <a href="#" class="nav-logo">Portfolio</a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="#about">About</a><a href="#skills">Skills</a>
-    <a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-  </div>
-</header>
-<main>
-  <div id="hero">
-    <div class="hero-grid"></div>
-    <div class="hero-glow"></div>
-    <div class="hero-glow-2"></div>
-    <div class="hero-inner">
-      <div class="hero-badge" id="hb"><span class="hero-dot"></span>Full Stack Developer</div>
-      <h1 id="hh">
-        <span class="hero-sub">Hello, I'm</span>
-        <span class="gradient-text">Eng. Muhannad &#x1F4BB;</span>
-      </h1>
-      <p class="hero-desc" id="hd">A Full Stack Developer focused on crafting efficient, scalable, and data-centric web solutions using modern technologies and best development practices.</p>
-      <div class="hero-ctas" id="hc">
-        <a href="#projects" class="btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
-        <a href="#contact" class="btn-outline">Get In Touch <i class="fas fa-paper-plane"></i></a>
-      </div>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+header .in{display:flex;align-items:center;gap:4px 24px;min-height:60px;padding:0 max(5vw,18px);max-width:calc(1240px + 10vw)}
+header a{text-decoration:none;padding:12px 0}
+header a:hover{text-decoration:underline}
+header b{margin-inline-end:auto}
+nav{display:flex;gap:4px 24px;color:var(--pale)}
+#lang{min-height:40px;padding:0 14px;font-size:16px;border-color:#ffffff66}
+@media(max-width:700px){header b{display:none}header .in{gap:12px}nav{flex:1;justify-content:space-between;gap:8px;font-size:15px}#lang{padding:0 10px;font-size:15px}}
+</style>
+<header><div class="in">
+  <b><a href="#top" data-ar="م. مهند الثقفي">Eng. Muhannad Althagafi</a></b>
+  <nav aria-label="Main"><a href="#projects" data-ar="المشاريع">Projects</a><a href="#experience" data-ar="الخبرة">Experience</a><a href="#skills" data-ar="المهارات">Skills</a><a href="#contact" data-ar="تواصل">Contact</a></nav>
+  <button class="btn" id="lang" type="button" lang="ar">عربي</button>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(90% 120% at 62% 45%,#14523f 0,var(--deep) 42%,var(--deep2) 100%);color:#fff;overflow:hidden}
+.hero .in{max-width:none;display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);min-height:min(calc(100svh - 60px),860px)}
+.txt{align-self:center;padding:36px 0 36px max(5vw,18px,calc((100vw - 1240px)/2));position:relative;z-index:1}
+[dir=rtl] .txt{padding:36px max(5vw,18px,calc((100vw - 1240px)/2)) 36px 0}
+h1{font-size:clamp(42px,5.1vw,80px);font-weight:700;letter-spacing:-.035em;line-height:1}
+h1 span{display:block}
+.role{font-size:clamp(20px,2.1vw,28px);font-weight:600;color:var(--amber);margin:18px 0 16px;line-height:1.35}
+.txt .say{font-size:clamp(17px,1.45vw,20px);color:var(--pale);max-width:42ch;margin-bottom:26px}
+.sim{position:relative;direction:ltr;min-height:470px}
+[dir=rtl] .sim{transform:scaleX(-1)}
+[dir=rtl] .sim :is(img,.log){transform:scaleX(-1)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.sim img{position:absolute;left:24%;top:47%;width:clamp(150px,17vw,250px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:4px solid var(--amber);box-shadow:0 0 0 10px #ffb54522,0 24px 60px #0008}
+.log{position:absolute;left:24px;right:24px;bottom:20px;margin:0;max-width:none;font-size:16px;line-height:1.45;color:#fff;min-height:46px}
+.log small{display:block;color:#a9cbb9;font-size:14px}
+[dir=rtl] .log{direction:rtl}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr);min-height:0}.txt,[dir=rtl] .txt{padding:38px max(5vw,18px) 8px}.sim{min-height:500px}.sim img{width:132px}.log{left:max(5vw,18px);right:max(5vw,18px)}}
+</style>
+<section class="hero" id="top"><div class="in">
+  <div class="txt">
+    <h1 data-ar="<span>م. مهند</span><span>الثقفي</span>"><span>Eng. Muhannad</span><span>Althagafi</span></h1>
+    <p class="role" data-ar="مطور باك اند، جافا و Spring Boot">Backend developer, Java and Spring Boot</p>
+    <p class="say" data-ar="أشتغل في أناناس للتأمين بجدة على منصة مربوطة بـ 17 شركة تأمين. أطوّر الخدمات، وإذا تعطل ربط ألقى السبب وأحله.">I work at Ananas Insurance in Jeddah, on a platform connected to 17 insurance companies. I build the services, and when a connection breaks I find out why and fix it.</p>
+    <div class="go">
+      <button class="btn main" id="run" type="button" data-ar="جرّب طلب أسعار">Run a quote request</button>
+      <a class="btn" href="assets/Muhannad-Althagafi-CV.pdf" target="_blank" rel="noopener" data-ar="السيرة الذاتية">Read my CV</a>
     </div>
   </div>
+  <div class="sim">
+    <canvas id="net" role="img" aria-label="Simulation: one request going out to 17 insurers and their prices coming back"></canvas>
+    <img src="assets/img/muhannad.webp" width="560" height="560" alt="Portrait of Muhannad Althagafi">
+    <p class="log"><span id="log" aria-live="polite">Ready. 17 connections open.</span><small data-ar="محاكاة، والأسعار للتجربة">Simulation with made-up prices</small></p>
+  </div>
+</div></section>
 
-  <section id="about">
-    <div class="section-label">About Me</div>
-    <h2 class="section-title"><i class="fas fa-user-circle"></i> Who I Am</h2>
-    <div class="card" style="padding:2.5rem 2rem">
-      <div class="about-grid reveal">
-        <div class="portrait-wrap">
-          <img src="public/profile.jpeg" alt="Professional Portrait" class="portrait-img"
-            onerror="this.src='https://placehold.co/200x200/1e293b/d8b4fe?text=Profile'"
-            onclick="openModal(this.src)" />
-        </div>
-        <div class="about-content">
-          <p>I'm a <strong>Software Engineer</strong> passionate about developing efficient, scalable, and user-focused applications.</p>
-          <p class="about-highlight">I specialize in building and supporting software solutions using modern technologies, with a strong focus on <strong>problem-solving</strong>, <strong>system optimization</strong>, and <strong>data-driven decision-making</strong>. Always eager to learn and contribute to innovative projects.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+.api{background:#fff}
+.head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px 64px;align-items:end;margin-bottom:clamp(30px,4vw,54px)}
+.head p{margin:0;font-size:19px}
+.con{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);border-radius:12px;overflow:hidden;background:var(--deep);color:#fff}
+.ask{padding:clamp(22px,3vw,38px);display:flex;flex-direction:column;gap:22px;background:var(--deep)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #ffffff55;border-radius:6px}
+.opts input:checked+span{background:#fff;color:var(--deep);border-color:#fff;font-weight:600}
+.opts input:focus-visible+span{outline:3px solid var(--amber);outline-offset:2px}
+.res{background:var(--deep2);padding:clamp(20px,2.6vw,34px);direction:ltr;text-align:left;min-height:400px;font:15px/1.7 PlexMono,"IBM Plex Mono",ui-monospace,monospace}
+.res .url{color:var(--amber);overflow-wrap:anywhere;margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:12px;padding:11px 0;border-top:1px solid #ffffff24;animation:in .3s}
+.row.h{color:#a9cbb9;border:0;animation:none;padding-top:0}
+.row span:nth-child(n+2){text-align:right}
+.row.best{color:var(--amber)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.st{margin-top:16px;color:#a9cbb9}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 44px;margin:36px 0 28px}
+.facts p{margin:0;font-size:17px}
+.facts b{display:block;font-size:20px;margin-bottom:4px}
+@media(max-width:820px){.head,.con,.facts{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 62px 76px;font-size:14px}}
+</style>
+<section class="band api" id="projects"><div class="in">
+  <div class="head"><h2 data-ar="API يجمع عروض التأمين">An API that compares insurance quotes</h2>
+  <p data-ar="العميل يسجل دخوله، ويقارن الأسعار، ويشتري الوثيقة. جرّبها هنا ببيانات تجريبية.">A customer signs in, compares prices and buys a policy. Try it here with sample data.</p></div>
+  <div class="con rise">
+    <form class="ask" id="ask">
+      <fieldset><legend data-ar="نوع التأمين">Insurance type</legend><div class="opts">
+        <label><input type="radio" name="type" value="Car" checked><span data-ar="سيارة">Car</span></label>
+        <label><input type="radio" name="type" value="Health"><span data-ar="صحي">Health</span></label>
+        <label><input type="radio" name="type" value="Home"><span data-ar="منزل">Home</span></label></div></fieldset>
+      <fieldset><legend data-ar="الترتيب">Sort by price</legend><div class="opts">
+        <label><input type="radio" name="sort" value="priceAsc" checked><span data-ar="الأقل أول">Lowest first</span></label>
+        <label><input type="radio" name="sort" value="priceDesc"><span data-ar="الأعلى أول">Highest first</span></label></div></fieldset>
+      <button class="btn main" type="submit" data-ar="أرسل الطلب">Send request</button>
+    </form>
+    <div class="res"><div class="url" id="url"></div><div class="row h"><span>provider</span><span>tax</span><span>total</span></div><div id="rows"></div><div class="st" id="st" aria-live="polite"></div></div>
+  </div>
+  <div class="facts">
+    <p data-ar="<b>مصدر الأسعار قابل للتبديل</b>موجود خلف واجهة وحدة، ويتغير بدون ما تلمس منطق العمل."><b>Swappable quote source</b>It sits behind one interface, so it can change without touching the business rules.</p>
+    <p data-ar="<b>الوثيقة ما تتغير</b>تنحفظ نسخة من السعر وقت الشراء، حتى لو تغيرت الأسعار بعدها."><b>Purchases stay fixed</b>Each policy is saved as a snapshot, so later price changes never alter it.</p>
+    <p data-ar="<b>محمي ومختبر</b>دخول بـ JWT، وتوثيق Swagger، واختبارات JUnit، وتشغيل بـ Docker."><b>Secured and tested</b>JWT sign-in, Swagger docs, JUnit tests and a Docker setup.</p>
+  </div>
+  <p class="tech">Java 17, Spring Boot 3, Spring Security, Reactor, JPA, PostgreSQL</p>
+  <a class="btn" href="https://github.com/imsa122/insurance-aggregator" target="_blank" rel="noopener" data-ar="شوف الكود في GitHub">View the code on GitHub</a>
+</div></section>
 
-  <hr class="divider" />
+<style>
+.sanad{background:var(--amber);color:#1f1602;padding-bottom:0;overflow:hidden}
+.sanad .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px}
+.sanad .tech{color:#4a3505}
+.sanad .t{padding-bottom:clamp(40px,8vw,110px);align-self:center}
+.t h2{margin-bottom:20px}
+.t p:not(.tech){font-size:19px}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vw,24px);align-items:end;direction:ltr}
+.phones .shot{border:5px solid #101513;border-bottom:0;border-radius:clamp(18px,2.6vw,34px) clamp(18px,2.6vw,34px) 0 0;overflow:hidden;box-shadow:0 20px 50px #5a3b0066;background:#101513}
+.phones .shot:nth-child(1){margin-bottom:-60px}
+.phones .shot:nth-child(3){margin-bottom:-90px}
+.estate{background:var(--mist);overflow:hidden}
+.estate .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 72px;align-items:center}
+.pair{position:relative;padding-bottom:17%}
+.win{border-radius:10px;overflow:hidden;box-shadow:0 30px 70px -20px #0c3a2e99}
+.pair .win+.win{position:absolute;width:66%;bottom:0;inset-inline-end:-4%;border:5px solid var(--mist)}
+@media(max-width:860px){.sanad .in,.estate .in{grid-template-columns:minmax(0,1fr)}.sanad .t{padding-bottom:0}.estate .t{order:-1}.pair .win+.win{inset-inline-end:0}}
+</style>
+<section class="band sanad"><div class="in">
+  <div class="t"><h2 data-ar="سند، تطبيق لكبار السن">Sanad looks after older adults</h2>
+    <p data-ar="تطبيق آيفون بأزرار كبيرة وواضحة للاتصال بالعائلة وإرسال الموقع وطلب المساعدة. يكتشف السقوط، ويذكّر بالأدوية، ويسجل النشاط للعائلة.">An iPhone app with large, clear buttons to call family, share a location and ask for help. It detects falls, reminds about medication and keeps an activity log for the family.</p>
+    <p class="tech">Swift, SwiftUI, CoreMotion, CoreLocation, HealthKit</p>
+    <a class="btn" href="https://github.com/imsa122/New-version-of-the-app-sand" target="_blank" rel="noopener" data-ar="شوف الكود في GitHub">View the code on GitHub</a></div>
+  <div class="phones rise">
+    <button class="shot" type="button"><img src="assets/img/sanad-prayer.webp" width="402" height="799" loading="lazy" alt="Sanad prayer times screen"></button>
+    <button class="shot" type="button"><img src="assets/img/sanad-home.webp" width="402" height="799" loading="lazy" alt="Sanad home screen with daily status and call family button"></button>
+    <button class="shot" type="button"><img src="assets/img/sanad-log.webp" width="402" height="799" loading="lazy" alt="Sanad activity log screen"></button>
+  </div>
+</div></section>
+<section class="band estate"><div class="in">
+  <div class="pair rise">
+    <button class="shot win" type="button"><img src="assets/img/realestate-home.webp" width="1400" height="665" loading="lazy" alt="Arabic home page with a property search box"></button>
+    <button class="shot win" type="button"><img src="assets/img/realestate-admin.webp" width="1400" height="641" loading="lazy" alt="Admin dashboard with totals, recent properties and bookings"></button>
+  </div>
+  <div class="t"><h2 data-ar="منصة عقارات للسوق السعودي">A property platform for the Saudi market</h2>
+    <p data-ar="بالعربي والإنجليزي. الزائر يبحث ويحجز، والمالك يضيف عقاره، ولوحة التحكم تدير العقارات والحجوزات والمستخدمين والرسائل. والدخول برمز يوصل على الإيميل.">In Arabic and English. Visitors search and book, owners add listings, and a dashboard manages properties, bookings, users and messages. Sign-in uses one-time codes by email.</p>
+    <p class="tech">Next.js, TypeScript, Prisma, MySQL, Tailwind CSS</p></div>
+</div></section>
 
-  <section id="skills">
-    <div class="section-label">Expertise</div>
-    <h2 class="section-title"><i class="fas fa-cogs"></i> Core Skills &amp; Expertise</h2>
-    <div class="skills-grid">
-      <div class="card skill-card reveal"><div class="skill-icon si-1"><i class="fas fa-paint-brush"></i></div><h3>Frontend</h3><p>React, Vue, Tailwind CSS, HTML5 / CSS3</p></div>
-      <div class="card skill-card reveal"><div class="skill-icon si-2"><i class="fas fa-server"></i></div><h3>Backend</h3><p>Node.js, Python / Django, REST &amp; GraphQL APIs</p></div>
-      <div class="card skill-card reveal"><div class="skill-icon si-3"><i class="fas fa-database"></i></div><h3>Database</h3><p>PostgreSQL, MongoDB, SQL / NoSQL Optimization</p></div>
-      <div class="card skill-card reveal"><div class="skill-icon si-4"><i class="fas fa-cloud"></i></div><h3>DevOps &amp; Cloud</h3><p>Docker, AWS / GCP, CI/CD Pipelines</p></div>
-    </div>
-  </section>
+<style>
+.more{background:#fff}
+.more h2{margin-bottom:clamp(26px,4vw,48px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 40px}
+.duo .win{box-shadow:0 18px 44px -20px #0c3a2e88}
+.duo h3,.trio h3{margin:22px 0 8px;font-size:25px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:44px;border-top:3px solid var(--deep)}
+.duo p,.trio p{margin-bottom:.4em}
+@media(max-width:760px){.duo,.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band more"><div class="in">
+  <h2 data-ar="مشاريع ثانية">More projects</h2>
+  <div class="duo">
+    <article><button class="shot win" type="button"><img src="assets/img/restaurant-menu.webp" width="1300" height="713" loading="lazy" alt="Arabic seafood menu page with dish photos and prices"></button>
+      <h3 data-ar="موقع مطعم البحّار الأول">Al Bahhar Al Awwal restaurant</h3>
+      <p data-ar="موقع عربي لمطعم بحريات في جدة، فيه المنيو والصور والخريطة. <a href='https://albahar-restaurant.vercel.app/' target='_blank' rel='noopener'>افتح الموقع</a>">An Arabic website for a seafood restaurant in Jeddah, with menu, gallery and map. <a href="https://albahar-restaurant.vercel.app/" target="_blank" rel="noopener">Open the live site</a></p>
+      <p class="tech">HTML, CSS, JavaScript</p></article>
+    <article><button class="shot win" type="button"><img src="assets/img/assistant-chat.webp" width="1175" height="645" loading="lazy" alt="Chat window where the assistant answers in Saudi dialect"></button>
+      <h3 data-ar="مساعد باللهجة السعودية">Saudi dialect assistant</h3>
+      <p data-ar="نموذج أولي لمساعد يفهم لهجاتنا ويرد كتابة أو صوت.">A prototype chat assistant that understands Saudi dialects and replies in text or voice.</p>
+      <p class="tech">Node.js, OpenRouter, ElevenLabs</p></article>
+  </div>
+  <div class="trio">
+    <article><h3 data-ar="تطبيق مواقف السيارات">Car parking app</h3><p data-ar="مشروع فريق من خمسة: تطبيق أندرويد للمواقف بحسابات وبيانات لحظية.">Team project of five: an Android app for parking, with accounts and live data.</p><p class="tech">Java, Firebase</p></article>
+    <article><h3>HomeTouch</h3><p data-ar="تطبيق أندرويد يربط العملاء بمصممي الديكور ومقدمي خدمات المنزل.">An Android app that connects customers with interior designers and home services.</p><p class="tech">Java, Jetpack, Firebase</p></article>
+    <article><h3 data-ar="رد آلي على واتساب">WhatsApp AI agent</h3><p data-ar="يستقبل رسالة الواتساب، ويكتب الرد بالذكاء الاصطناعي، ويرسله.">Receives a WhatsApp message, writes a reply with an AI model and sends it back.</p><p class="tech">n8n, WhatsApp API, OpenRouter</p></article>
+  </div>
+</div></section>
 
-  <hr class="divider" />
+<style>
+.exp{background:var(--deep);color:#fff}
+.exp h2{margin-bottom:clamp(30px,4vw,54px)}
+.now{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px 64px;padding-bottom:clamp(36px,5vw,64px)}
+.now .big{font-size:clamp(110px,17vw,220px);font-weight:700;line-height:.8;color:var(--amber);letter-spacing:-.06em;direction:ltr}
+.now .big+p{font-size:20px;margin-top:22px;color:var(--pale)}
+.exp ul{margin:14px 0 0;padding-inline-start:1.1em}
+.exp li{margin-bottom:9px}
+.exp li::marker{color:var(--amber)}
+.when{color:var(--amber);font-weight:600;margin:0 0 6px}
+.at{color:var(--pale);margin:6px 0 0}
+.past{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 44px;border-top:1px solid #ffffff3d;padding-top:34px}
+.past h3{font-size:23px}
+.past p:last-child{margin:12px 0 0}
+@media(max-width:820px){.now,.past{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band exp" id="experience"><div class="in">
+  <h2 data-ar="الخبرة">Experience</h2>
+  <div class="now">
+    <div><div class="big">17</div><p data-ar="شركة تأمين أتابع مشاكل ربطها في بيئة الإنتاج">insurance companies whose production issues I follow through to a fix</p></div>
+    <div><p class="when" data-ar="مايو 2026 إلى الآن">May 2026 to present</p>
+      <h3 data-ar="مطور باك اند">Backend developer</h3><p class="at" data-ar="أناناس للتأمين، جدة">Ananas Insurance, Jeddah</p>
+      <ul>
+        <li data-ar="أطوّر وأصون خدمات Java و Spring Boot في بنية Microservices.">Develop and maintain Java and Spring Boot services in a microservices architecture.</li>
+        <li data-ar="أدعم بيئة الإنتاج: أتتبع المشكلة، وألقى سببها، وأتابعها لين تنحل.">Support production: trace the issue, find the root cause, follow it through to a fix.</li>
+        <li data-ar="أربط وأختبر الـ APIs، وأشتغل على PostgreSQL و MySQL و Elasticsearch و Kubernetes و GitLab CI/CD.">Integrate and test APIs, and work with PostgreSQL, MySQL, Elasticsearch, Kubernetes and GitLab CI/CD.</li>
+        <li data-ar="أحلل بيانات التأمين وأجهز تقارير الأداء بـ SQL و Excel.">Analyze insurance data and prepare performance reports with SQL and Excel.</li>
+      </ul></div>
+  </div>
+  <div class="past">
+    <article><p class="when" data-ar="يناير إلى مايو 2025">Jan to May 2025</p><h3 data-ar="متدرب إدارة تطبيقات وإطلاق أنظمة">Application admin and go-live intern</h3><p class="at" data-ar="مستشفى الملك فهد للقوات المسلحة">King Fahad Armed Forces Hospital</p><p data-ar="أدرت صلاحيات أكثر من 100 مستخدم، وبنيت نماذج وإجراءات آلية على SharePoint و InfoPath، واختبرت الأنظمة قبل إطلاقها.">Managed access for more than 100 users, built forms and workflows in SharePoint and InfoPath, and tested systems before launch.</p></article>
+    <article><p class="when" data-ar="أبريل 2022 إلى مارس 2025">Apr 2022 to Mar 2025</p><h3 data-ar="مدير عام">General manager</h3><p class="at" data-ar="مؤسسة ياسين يحيى خليل الثقفي التجارية، جدة">Yassin Yahya Khalil Al-Thaqafi Trading Est., Jeddah</p><p data-ar="أدرت التشغيل اليومي لأكثر من 50 خط منتجات: الفريق والمبيعات والمخزون والموردين والتقارير المالية.">Ran daily retail operations across more than 50 product lines: team, sales, inventory, suppliers and financial reporting.</p></article>
+    <article><p class="when" data-ar="2020 إلى 2025">2020 to 2025</p><h3 data-ar="بكالوريوس هندسة البرمجيات">BSc in Software Engineering</h3><p class="at" data-ar="جامعة جدة">University of Jeddah</p></article>
+  </div>
+</div></section>
 
-  <section id="certificates">
-    <div class="section-label">Credentials</div>
-    <h2 class="section-title"><i class="fas fa-award"></i> Certificates &amp; Training</h2>
-    <div class="certs-grid">
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/AWS Certified DevOps Engineer - Professional (DOP-C02) Exam Tips.jpg"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=AWS'" alt="AWS" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>AWS Certified DevOps Engineer – Professional (DOP-C02)</h3><p class="cert-meta">LinkedIn &middot; Aug 2025</p><p class="cert-desc">Advanced AWS DevOps training, enhancing cloud skills and DevOps service knowledge.</p></div>
-      </div>
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/comTIA A core 1(220-1101).jpg"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=CompTIA'" alt="CompTIA" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>CompTIA A+ Core 1 (220-1101)</h3><p class="cert-meta">LinkedIn &middot; Aug 2025</p><p class="cert-desc">Foundational IT support and hardware maintenance knowledge.</p></div>
-      </div>
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/Excel Management Accounting.jpg"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=Excel'" alt="Excel" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>Excel Management Accounting</h3><p class="cert-meta">LinkedIn &middot; May 2025</p><p class="cert-desc">Leveraging Excel for financial analysis and management accounting workflows.</p></div>
-      </div>
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/Foundations of Cybersecurity.png"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=CySec'" alt="Cybersecurity" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>Foundations of Cybersecurity</h3><p class="cert-meta">Google &middot; Mar 2025</p><p class="cert-desc">Core information security concepts and digital protection practices.</p></div>
-      </div>
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/Foundations of User Experience (UX) Design.png"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=UX'" alt="UX" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>Foundations of UX Design</h3><p class="cert-meta">Google &middot; Apr 2024</p><p class="cert-desc">Principles for creating intuitive, user-friendly interfaces.</p></div>
-      </div>
-      <div class="card cert-card reveal">
-        <img class="cert-thumb" src="Certificates1/Red Hat System administration l (RH125).jpg"
-          onerror="this.src='https://placehold.co/100x100/1e293b/d8b4fe?text=RedHat'" alt="RedHat" onclick="openModal(this.src)" />
-        <div class="cert-info"><h3>Red Hat System Administration I (RH125)</h3><p class="cert-meta">Red Hat &middot; Mar 2024</p><p class="cert-desc">Linux OS management and system administration fundamentals.</p></div>
-      </div>
-    </div>
-  </section>
+<style>
+.skills{background:var(--mist)}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:clamp(26px,4vw,48px)}
+.sk div{padding:20px 0;border-top:1px solid #a9c8b8}
+.sk dt{font-weight:600;color:var(--soft)}
+.sk dd{margin:4px 0 0;font-size:clamp(20px,2.1vw,26px);line-height:1.35;font-weight:600}
+dl{margin:0}
+.certs{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 64px}
+.certs ul{list-style:none;margin:22px 0 0;padding:0}
+.certs li{padding:12px 0;border-top:1px solid var(--rule)}
+.certs li span,.wall span{color:var(--soft);display:block;font-size:15.5px}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 22px}
+.wall h3{grid-column:1/-1;font-size:24px}
+.wall .shot{border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-bottom:10px;transition:transform .2s}
+.wall .shot:hover{transform:translateY(-4px)}
+.wall img{aspect-ratio:1.3;object-fit:cover;width:100%}
+.wall p{margin:0;font-weight:600;font-size:16px;line-height:1.35}
+.wall span{font-weight:400}
+@media(max-width:820px){.sk,.certs{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band skills" id="skills"><div class="in">
+  <h2 data-ar="المهارات">Skills</h2>
+  <dl class="sk">
+    <div><dt data-ar="الباك اند">Backend</dt><dd>Java, Spring Boot, WebFlux, Spring Security, REST APIs, Microservices</dd></div>
+    <div><dt data-ar="قواعد البيانات والبحث">Databases and search</dt><dd>PostgreSQL, MySQL, SQL, Elasticsearch</dd></div>
+    <div><dt data-ar="التشغيل والأدوات">DevOps and tools</dt><dd>Docker, Kubernetes, GitLab CI/CD, GitHub, Postman, DBeaver</dd></div>
+    <div><dt data-ar="البيانات والتقارير">Data and reporting</dt><dd>Excel, Power BI, Google Sheets</dd></div>
+    <div><dt data-ar="الويب والجوال">Web and mobile</dt><dd>TypeScript, React, Next.js, Kotlin, SwiftUI, Firebase</dd></div>
+    <div><dt data-ar="اللغات">Languages</dt><dd data-ar="العربية لغتي الأم، والإنجليزية بمستوى مهني">Arabic (native), English (professional)</dd></div>
+  </dl>
+</div></section>
+<section class="band"><div class="in certs">
+  <div><h2 data-ar="الشهادات">Certificates</h2><ul>
+    <li><b data-ar="اعتماد مهني">Professional accreditation</b><span data-ar="الهيئة السعودية للمهندسين">Saudi Council of Engineers</span></li>
+    <li><b>IT Specialist</b><span>Certiport</span></li>
+    <li><b>Technical Support Professional Certificate</b><span>Google</span></li>
+    <li><b>Agile Project Management</b><span>Google</span></li></ul></div>
+  <div class="wall"><h3 data-ar="دورات مكتملة">Completed courses</h3>
+    <div><button class="shot" type="button"><img src="assets/certs/redhat-rh124.webp" width="800" height="614" loading="lazy" alt="Red Hat RH124 attendance certificate"></button><p>Red Hat System Administration I (RH124)<span>Red Hat Academy, 2024</span></p></div>
+    <div><button class="shot" type="button"><img src="assets/certs/aws-devops-exam-tips.webp" width="1280" height="989" loading="lazy" alt="AWS DevOps exam tips course certificate"></button><p>AWS DevOps Engineer exam tips<span>LinkedIn Learning, 2025</span></p></div>
+    <div><button class="shot" type="button"><img src="assets/certs/comptia-a-core1-prep.webp" width="1280" height="989" loading="lazy" alt="CompTIA A+ Core 1 exam prep course certificate"></button><p>CompTIA A+ Core 1 exam prep<span>LinkedIn Learning, 2025</span></p></div>
+    <div><button class="shot" type="button"><img src="assets/certs/google-cybersecurity.webp" width="556" height="430" loading="lazy" alt="Foundations of Cybersecurity course certificate"></button><p>Foundations of Cybersecurity<span>Google, Coursera, 2025</span></p></div>
+    <div><button class="shot" type="button"><img src="assets/certs/google-ux.webp" width="742" height="566" loading="lazy" alt="Foundations of UX Design course certificate"></button><p>Foundations of UX Design<span>Google, Coursera, 2024</span></p></div>
+    <div><button class="shot" type="button"><img src="assets/certs/excel-management-accounting.webp" width="1280" height="989" loading="lazy" alt="Excel Management Accounting course certificate"></button><p>Excel: Management Accounting<span>LinkedIn Learning, 2025</span></p></div>
+  </div>
+</div></section>
 
-  <hr class="divider" />
+<style>
+.end{background:linear-gradient(var(--deep),var(--deep2));color:#fff}
+.mail{display:inline-block;font-size:clamp(21px,5vw,60px);font-weight:700;letter-spacing:-.02em;color:var(--amber);margin:20px 0 34px;overflow-wrap:anywhere;direction:ltr;line-height:1.2}
+footer{background:var(--deep2);color:#b9d6c7;padding:22px max(5vw,18px);font-size:15px}
+dialog{border:0;padding:0;background:none;max-width:min(94vw,1300px);max-height:94vh;overflow:visible}
+dialog::backdrop{background:#041a14e8}
+dialog img{max-height:82vh;margin:auto;border-radius:6px}
+dialog .btn{display:flex;margin:12px auto 0}
+</style>
+<section class="band end" id="contact"><div class="in">
+  <h2 data-ar="تواصل معي">Get in touch</h2>
+  <a class="mail" href="mailto:Engmuhannad23@hotmail.com">Engmuhannad23@hotmail.com</a>
+  <div class="go"><a class="btn" href="https://www.linkedin.com/in/muhannad-althagafi/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="https://github.com/imsa122/insurance-aggregator" target="_blank" rel="noopener">GitHub</a>
+  <a class="btn" href="assets/Muhannad-Althagafi-CV.pdf" target="_blank" rel="noopener" data-ar="السيرة الذاتية">Read my CV</a></div>
+</div></section>
+<footer data-ar="© 2026 م. مهند الثقفي، جدة">© 2026 Eng. Muhannad Althagafi, Jeddah</footer>
 
-  <section id="projects">
-    <div class="section-label">Portfolio</div>
-    <h2 class="section-title"><i class="fas fa-desktop"></i> Featured Projects</h2>
-    <div class="projects-list">
-
-      <div class="card project-block reveal">
-        <h3>&#x1F916; AI Business Dashboard</h3>
-        <div class="imgs-grid imgs-2">
-          <div class="img-wrap" onclick="openModal('public/s2.jpg')"><img src="public/s2.jpg" alt="AI Dashboard" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=AI+Dashboard+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s1.jpg')"><img src="public/s1.jpg" alt="AI Dashboard B" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=AI+Dashboard+2'" /></div>
-        </div>
-        <p class="project-desc">Built a fully autonomous workflow creating a dynamic AI Business Dashboard, transforming daily reporting from a manual task into an intelligent, automated process.</p>
-        <div class="tags"><span class="tag">Workflow Design</span><span class="tag">AI Agent Prompt Engineering</span><span class="tag">Data Mapping</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F3E1; Real Estate Platform – Full Stack</h3>
-        <div class="imgs-grid imgs-4">
-          <div class="img-wrap" onclick="openModal('public/s15.png')"><img src="public/s15.png" alt="RE 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Real+Estate+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s18.png')"><img src="public/s18.png" alt="RE 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Real+Estate+2'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s17.png')"><img src="public/s17.png" alt="RE 3" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Real+Estate+3'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s19.png')"><img src="public/s19.png" alt="RE 4" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Real+Estate+4'" /></div>
-        </div>
-        <p class="project-desc">Full-stack real estate platform for the Saudi market with OTP authentication, advanced filtering, booking system, admin dashboard, and Arabic/English multi-language support.</p>
-        <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">MySQL</span><span class="tag">Prisma</span><span class="tag">JWT</span><span class="tag">Tailwind CSS</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F6E1;&#xFE0F; Sanad – Smart Elderly Care App</h3>
-        <div class="imgs-grid imgs-4">
-          <div class="img-wrap" onclick="openModal('public/s11.jpeg')"><img src="public/s11.jpeg" alt="Sanad 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Sanad+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s12.jpeg')"><img src="public/s12.jpeg" alt="Sanad 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Sanad+2'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s13.jpeg')"><img src="public/s13.jpeg" alt="Sanad 3" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Sanad+3'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s14.jpeg')"><img src="public/s14.jpeg" alt="Sanad 4" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Sanad+4'" /></div>
-        </div>
-        <p class="project-desc">Smart iOS application supporting elderly users through medication reminders, emergency assistance, and real-time location sharing — making daily safety reliable and simple.</p>
-        <div class="tags"><span class="tag">iOS</span><span class="tag">SwiftUI</span><span class="tag">CoreLocation</span><span class="tag">UserNotifications</span><span class="tag">MVVM</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F916; Saudi AI Assistant – Voice &amp; Chat Intelligence</h3>
-        <div class="imgs-grid imgs-4">
-          <div class="img-wrap" onclick="openModal('public/ai3.png')"><img src="public/ai3.png" alt="AI 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=AI+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/ai2.png')"><img src="public/ai2.png" alt="AI 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=AI+2'" /></div>
-          <div class="img-wrap" onclick="openModal('public/ai1.png')"><img src="public/ai1.png" alt="AI 3" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=AI+3'" /></div>
-        </div>
-        <p class="project-desc">AI-powered assistant understanding Saudi dialects via text and voice, with real-time conversations, STT/TTS, adaptive responses, and optimized prompt engineering for a human-like experience.</p>
-        <div class="tags"><span class="tag">AI Assistant</span><span class="tag">Voice AI</span><span class="tag">Speech-to-Text</span><span class="tag">Text-to-Speech</span><span class="tag">Prompt Engineering</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F420; Al Bahhar Al Awwal – Seafood Restaurant Website</h3>
-        <div class="imgs-grid imgs-4">
-          <div class="img-wrap" onclick="openModal('public/s20.png')"><img src="public/s20.png" alt="Rest 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Restaurant+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s21.png')"><img src="public/s21.png" alt="Rest 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Restaurant+2'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s22.png')"><img src="public/s22.png" alt="Rest 3" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Restaurant+3'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s23.png')"><img src="public/s23.png" alt="Rest 4" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Restaurant+4'" /></div>
-        </div>
-        <p class="project-desc">Modern responsive Arabic website for a premium Jeddah seafood restaurant. Ocean-themed UI with RTL support, interactive menu, animated offers, gallery, and Google Maps integration.</p>
-        <div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">RTL</span><span class="tag">Responsive</span><span class="tag">UI/UX</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F6E0;&#xFE0F; Car Tools E-commerce Store</h3>
-        <div class="imgs-grid imgs-2">
-          <div class="img-wrap" onclick="openModal('public/s3.jpg')"><img src="public/s3.jpg" alt="Ecom 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=E-Commerce+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s4.jpg')"><img src="public/s4.jpg" alt="Ecom 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=E-Commerce+2'" /></div>
-        </div>
-        <p class="project-desc">Full-stack e-commerce store for car tools with secure Firebase authentication, product management, and smooth shopping experience across all devices.</p>
-        <div class="tags"><span class="tag">Firebase Auth</span><span class="tag">HTML &middot; CSS &middot; JS</span><span class="tag">Full-Stack</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F17F;&#xFE0F; Smart Parking System</h3>
-        <div class="imgs-grid imgs-2">
-          <div class="img-wrap" onclick="openModal('public/s5.jpg')"><img src="public/s5.jpg" alt="Park 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Parking+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s6.jpg')"><img src="public/s6.jpg" alt="Park 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=Parking+2'" /></div>
-        </div>
-        <p class="project-desc">IoT-based system using sensors to manage parking spaces efficiently, providing real-time occupancy data and reducing traffic congestion.</p>
-        <div class="tags"><span class="tag">Sensor Management</span><span class="tag">Firebase</span><span class="tag">Real-Time Data</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F3E1; HomeTouch Android Application</h3>
-        <div class="imgs-grid imgs-2">
-          <div class="img-wrap" onclick="openModal('public/s7.jpg')"><img src="public/s7.jpg" alt="HT 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=HomeTouch+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s8.jpg')"><img src="public/s8.jpg" alt="HT 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=HomeTouch+2'" /></div>
-        </div>
-        <p class="project-desc">Android application connecting users with interior designers and service providers, built with Jetpack components and Firebase integration.</p>
-        <div class="tags"><span class="tag">Android (Java/Kotlin)</span><span class="tag">Firebase &amp; REST API</span><span class="tag">Jetpack</span></div>
-      </div>
-
-      <div class="card project-block reveal">
-        <h3>&#x1F4C4; InfoPath &amp; SharePoint Form Automation</h3>
-        <div class="imgs-grid imgs-2">
-          <div class="img-wrap" onclick="openModal('public/s9.PNG')"><img src="public/s9.PNG" alt="SP 1" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=SharePoint+1'" /></div>
-          <div class="img-wrap" onclick="openModal('public/s10.PNG')"><img src="public/s10.PNG" alt="SP 2" onerror="this.src='https://placehold.co/600x338/1e293b/d8b4fe?text=SharePoint+2'" /></div>
-        </div>
-        <p class="project-desc">Automated workflows using InfoPath and SharePoint to streamline internal business processes, improving data accuracy and reducing manual processing time.</p>
-        <div class="tags"><span class="tag">InfoPath Design</span><span class="tag">SharePoint Admin</span><span class="tag">Workflow Automation</span></div>
-      </div>
-
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <section id="contact">
-    <div class="section-label">Let's Connect</div>
-    <h2 class="section-title"><i class="fas fa-paper-plane"></i> Get In Touch</h2>
-    <div class="contact-inner reveal">
-      <p>I'm currently open to new opportunities and collaboration. Let's build something great together.</p>
-      <div class="contact-btns">
-        <a href="mailto:Engmuhannad23@hotmail.com" class="btn-primary"><i class="fas fa-envelope"></i> Send an Email</a>
-        <a href="https://www.linkedin.com/in/muhannad-althagafi/" target="_blank" rel="noopener" class="btn-outline"><i class="fab fa-linkedin"></i> LinkedIn Profile</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer><p>&copy; 2025 Muhannad Althagafi &nbsp;&middot;&nbsp; Crafted with <span>&#9825;</span> and Code.</p></footer>
-
-<div id="modal">
-  <div id="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></div>
-  <img id="modal-img" src="" alt="Preview" />
-</div>
+<dialog id="view" aria-label="Larger image"><img id="viewimg" alt=""><button class="btn main" type="button" id="viewclose" data-ar="إغلاق">Close</button></dialog>
 
 <script>
-  gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
-  const bar=document.getElementById('progress');
-  window.addEventListener('scroll',()=>{bar.style.width=(window.scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'});
-  window.addEventListener('load',()=>{
-    const tl=gsap.timeline({defaults:{ease:'power3.out'}});
-    tl.from('#hb',{opacity:0,y:-20,duration:.7})
-      .from('#hh',{opacity:0,y:60,duration:1},'-=.4')
-      .from('#hd',{opacity:0,y:30,duration:.8},'-=.5')
-      .from('#hc',{opacity:0,y:20,duration:.7},'-=.4');
-  });
-  gsap.utils.toArray('.reveal').forEach(el=>{
-    gsap.fromTo(el,{opacity:0,y:48},{opacity:1,y:0,duration:.9,ease:'power3.out',
-      scrollTrigger:{trigger:el,start:'top 87%',toggleActions:'play none none none'}});
-  });
-  gsap.fromTo('.skill-card',{opacity:0,scale:.82},{opacity:1,scale:1,stagger:.12,duration:.65,ease:'back.out(1.5)',
-    scrollTrigger:{trigger:'.skills-grid',start:'top 80%'}});
-  document.querySelectorAll('.card').forEach(c=>{
-    c.addEventListener('mouseenter',()=>gsap.to(c,{y:-7,duration:.35,ease:'power2.out'}));
-    c.addEventListener('mouseleave',()=>gsap.to(c,{y:0,duration:.35,ease:'power2.out'}));
-  });
-  document.querySelectorAll('a[href^="#"]').forEach(a=>{
-    a.addEventListener('click',e=>{
-      const h=a.getAttribute('href');
-      if(h==='#')return;
-      e.preventDefault();
-      const t=document.querySelector(h);
-      if(t){gsap.to(window,{duration:1.1,scrollTo:{y:t,offsetY:72},ease:'power3.inOut'});
-        document.getElementById('mobile-menu').classList.remove('open');
-        document.getElementById('hamburger').classList.remove('open');}
+{
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const T = {
+    en: { ready: 'Ready. 17 connections open.', sent: 'Request sent to 17 insurers.', got: n => `${n} of 17 replied.`, bad: n => `Insurer ${n} timed out. Tracing the cause.`, fix: n => `Insurer ${n} is back. Retrying.`, done: p => `17 of 17 replied. Best price SAR ${p}.`, run: 'Run a quote request', again: 'Run it again', wait: 'Waiting for quotes', st: n => `200 OK, ${n} quotes` },
+    ar: { ready: 'جاهز، و17 ربط شغال.', sent: 'انرسل الطلب لـ 17 شركة تأمين.', got: n => `رد ${n} من 17.`, bad: n => `شركة ${n} ما ردت. أتتبع السبب.`, fix: n => `رجعت شركة ${n}. أعيد المحاولة.`, done: p => `ردوا الـ 17. أفضل سعر ${p} ريال.`, run: 'جرّب طلب أسعار', again: 'جرّبها مرة ثانية', wait: 'ننتظر الأسعار', st: n => `200 OK, ${n} quotes` }
+  };
+  let L = 'en', say = ['ready'], ran = false, busy = false;
+  const tell = (...a) => { say = a; const t = T[L][a[0]]; $('log').textContent = typeof t === 'function' ? t(a[1]) : t; };
+  const label = () => { $('run').textContent = T[L][busy ? 'wait' : ran ? 'again' : 'run']; $('run').disabled = busy; };
+
+  // language
+  const parts = [...document.querySelectorAll('[data-ar]')].map(e => [e, e.innerHTML]);
+  const setLang = l => {
+    L = l; root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    parts.forEach(([e, en]) => { e.innerHTML = l === 'ar' ? e.dataset.ar : en; });
+    $('lang').textContent = l === 'ar' ? 'English' : 'عربي'; $('lang').lang = l === 'ar' ? 'en' : 'ar';
+    tell(...say); label(); size();
+    try { localStorage.setItem('lang', l); } catch {}
+  };
+
+  // network
+  const N = 17, cv = $('net'), g = cv.getContext('2d'), face = document.querySelector('.sim img');
+  const lines = Array.from({ length: N }, () => ({ s: 'idle', price: 0, dots: [], glow: 0 }));
+  let W = 0, H = 0, hx = 0, hy = 0, best = -1;
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    hx = W * .24; hy = H * .47; if (still) draw(0);
+  }
+  const end = i => [W - (W < 560 ? 70 : 86), 26 + i * (H - 116) / (N - 1)];
+  const at = (i, t) => {
+    const [ex, ey] = end(i), a = hx + (ex - hx) * .48, b = hx + (ex - hx) * .56, u = 1 - t;
+    const sy = hy + (i - 8) * 3;
+    return [u**3 * hx + 3 * u * u * t * a + 3 * u * t * t * b + t**3 * ex, u**3 * sy + 3 * u * u * t * sy + 3 * u * t * t * ey + t**3 * ey];
+  };
+  const col = { idle: '#4f9a7a', wait: '#7cc3a3', ok: '#8fd6b5', bad: '#ff7d66' };
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    lines.forEach((l, i) => {
+      const hot = i === best, c = hot ? '#ffb545' : col[l.s], [ex, ey] = end(i);
+      g.beginPath();
+      for (let k = 0; k <= 40; k++) { const [x, y] = at(i, k / 40); k ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.setLineDash(l.s === 'bad' ? [5, 7] : []); g.strokeStyle = c; g.lineWidth = hot ? 3.5 : l.s === 'idle' ? 1.3 : 1.8; g.stroke(); g.setLineDash([]);
+      l.dots.forEach(d => {
+        for (let k = 0; k < 7; k++) {
+          const t = d.t - d.v * k * 1.3; if (t < 0 || t > 1) continue;
+          const [x, y] = at(i, t); g.globalAlpha = (1 - k / 7) * (d.dim || 1); g.fillStyle = d.c; g.beginPath(); g.arc(x, y, d.r * (1 - k / 11), 0, 7); g.fill();
+        }
+        g.globalAlpha = 1;
+      });
+      g.fillStyle = c; g.beginPath(); g.arc(ex, ey, hot ? 7 : 4.5, 0, 7); g.fill();
+      const txt = l.s === 'bad' ? 'timeout' : l.price ? l.price.toLocaleString('en-US') : String(i + 1).padStart(2, '0');
+      g.save(); g.translate(ex + 13, ey); if (L === 'ar') { g.scale(-1, 1); g.textAlign = 'right'; } else g.textAlign = 'left';
+      g.font = `${l.price || l.s === 'bad' ? 600 : 400} ${hot ? 17 : W < 560 ? 13 : 14.5}px Plex,sans-serif`; g.textBaseline = 'middle';
+      g.fillStyle = hot ? '#ffb545' : l.s === 'bad' ? '#ff9c8a' : l.price ? '#fff' : '#a9cbb9'; g.fillText(txt, 0, 1); g.restore();
     });
-  });
-  document.getElementById('hamburger').addEventListener('click',()=>{
-    document.getElementById('hamburger').classList.toggle('open');
-    document.getElementById('mobile-menu').classList.toggle('open');
-  });
-  window.addEventListener('scroll',()=>{
-    document.getElementById('navbar').style.background=window.scrollY>40?'rgba(7,8,15,.88)':'rgba(7,8,15,.55)';
-  });
-  function openModal(src){document.getElementById('modal-img').src=src;document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
-  function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
-  document.getElementById('modal').addEventListener('click',e=>{if(e.target===document.getElementById('modal'))closeModal()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-  document.querySelectorAll('.tag,.btn-primary,.btn-outline,.cert-thumb,.img-wrap').forEach(el=>{
-    el.addEventListener('click',function(){
-      gsap.timeline().to(this,{scale:.94,duration:.12,ease:'power2.in'}).to(this,{scale:1,duration:.25,ease:'elastic.out(1,.4)'});
-    });
-  });
+  }
+  let last = 0, next = 0, vis = true;
+  function tick(now) {
+    if (vis) {
+      const dt = Math.min(now - last, 50) / 16.7;
+      if (!busy && now > next) { next = now + 260; const l = lines[Math.random() * N | 0], back = Math.random() < .5; l.dots.push({ t: back ? 1 : 0, v: back ? -.009 : .009, c: '#d5e8de', r: 2.6, dim: .8 }); }
+      lines.forEach(l => { l.dots.forEach(d => { d.t += d.v * dt; if (!d.hit && (d.v > 0 ? d.t >= 1 : d.t <= 0)) { d.hit = 1; d.on && d.on(); } }); l.dots = l.dots.filter(d => d.t > -.15 && d.t < 1.15); });
+      draw();
+    }
+    last = now; requestAnimationFrame(tick);
+  }
+  const send = (l, v, c, on) => l.dots.push({ t: v > 0 ? 0 : 1, v, c, r: 4.6, on });
+  function run() {
+    if (busy) return; busy = true; label(); best = -1; let n = 0; const bad = 3 + Math.random() * 11 | 0;
+    lines.forEach(l => { l.s = 'wait'; l.price = 0; l.dots = []; });
+    const prices = lines.map(() => 980 + Math.round(Math.random() * 150) * 10);
+    const finish = () => { best = prices.indexOf(Math.min(...prices)); busy = false; ran = true; tell('done', prices[best].toLocaleString('en-US')); label(); };
+    if (still) { lines.forEach((l, i) => { l.s = 'ok'; l.price = prices[i]; }); finish(); draw(); return; }
+    tell('sent');
+    const reply = i => send(lines[i], -.022, '#ffffff', () => { lines[i].s = 'ok'; lines[i].price = prices[i]; n++; n === N ? finish() : n < N - 1 && tell('got', n); });
+    lines.forEach((l, i) => send(l, .024, '#ffb545', () => {
+      if (i !== bad) return setTimeout(() => reply(i), 150 + Math.random() * 1700);
+      setTimeout(() => { l.s = 'bad'; tell('bad', i + 1); }, 2700);
+      setTimeout(() => { l.s = 'wait'; tell('fix', i + 1); send(l, .026, '#ffb545', () => setTimeout(() => reply(i), 250)); }, 5000);
+    }));
+  }
+  $('run').addEventListener('click', () => { if (innerWidth <= 900) cv.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' }); run(); });
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; }).observe(cv);
+  $('lang').addEventListener('click', () => setLang(L === 'ar' ? 'en' : 'ar'));
+
+  // sample API
+  const data = { Car: [['Acme Insurance', 1100], ['Zeta Insurance', 1240], ['North Shield', 980], ['Palm Cover', 1365], ['Red Sea Mutual', 1190]], Health: [['Acme Insurance', 2850], ['Palm Cover', 2400], ['Zeta Insurance', 3120], ['Red Sea Mutual', 2690]], Home: [['North Shield', 640], ['Zeta Insurance', 720], ['Acme Insurance', 585]] };
+  let job = 0;
+  const ask = quick => {
+    const f = new FormData($('ask')), type = f.get('type'), sort = f.get('sort'), me = ++job;
+    const list = data[type].map(([p, b]) => ({ p, tax: b * .15, total: b * 1.15 })).sort((a, b) => sort === 'priceAsc' ? a.total - b.total : b.total - a.total);
+    const low = Math.min(...list.map(q => q.total));
+    $('url').textContent = `GET /api/quotes?type=${type}&sort=${sort}`; $('rows').replaceChildren(); $('st').textContent = '';
+    const add = q => { const r = document.createElement('div'); r.className = 'row' + (q.total === low ? ' best' : ''); [q.p, q.tax.toFixed(2), q.total.toFixed(2)].forEach(t => { const s = document.createElement('span'); s.textContent = t; r.append(s); }); $('rows').append(r); };
+    list.forEach((q, i) => quick || still ? add(q) : setTimeout(() => me === job && add(q), 220 + i * 240));
+    const done = () => { if (me === job) $('st').textContent = T[L].st(list.length); };
+    quick || still ? done() : setTimeout(done, 260 + list.length * 240);
+  };
+  $('ask').addEventListener('submit', e => { e.preventDefault(); ask(); });
+  $('ask').addEventListener('change', () => ask());
+  ask(true);
+
+  // larger images
+  const view = $('view');
+  document.querySelectorAll('.shot').forEach(b => { const i = b.querySelector('img'); b.setAttribute('aria-label', 'Enlarge: ' + i.alt);
+    b.addEventListener('click', () => { $('viewimg').src = i.getAttribute('src'); $('viewimg').alt = i.alt; view.showModal(); }); });
+  $('viewclose').addEventListener('click', () => view.close());
+  view.addEventListener('click', e => { if (e.target === view) view.close(); });
+
+  let saved; try { saved = localStorage.getItem('lang'); } catch {}
+  size(); if (saved === 'ar') setLang('ar');
+  if (!still) requestAnimationFrame(tick);
+  setTimeout(run, 900);
+}
 </script>
 </body>
 </html>
